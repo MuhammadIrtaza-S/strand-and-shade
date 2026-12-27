@@ -35,7 +35,7 @@ export default function Home() {
         <h2 className="mb-6 font-display text-2xl font-bold">Popular right now</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p) => (
-            <ProductCard key={p.id} name={p.name} category={p.category} price={p.price} />
+            <ProductCard key={p.id} id={p.id} name={p.name} category={p.category} price={p.price} />
           ))}
         </div>
       </section>
