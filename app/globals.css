@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
+/* Store colours. Dark mode will later just change these values. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page: #faf8fb;
+  --surface: #ffffff;
+  --ink: #2e1a33;
+  --muted: #6d5f72;
+  --plum: #46204d;
+  --copper: #a8482a;
+  --line: #e6dfe9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-plum: var(--plum);
+  --color-copper: var(--copper);
+  --color-line: var(--line);
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-figtree), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* A hair swatch: thin stripes look like strands */
+.swatch {
+  height: 9rem;
+  border-radius: 0.5rem 0.5rem 45% 45%;
+  background-image: repeating-linear-gradient(92deg, transparent 0 3px, rgb(255 255 255 / 0.18) 3px 4px);
 }
