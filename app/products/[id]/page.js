@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import AddToCartButton from "@/components/AddToCartButton";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -47,6 +48,7 @@ export default function ProductPage() {
           <p className="mt-4 text-sm text-muted">
             {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
           </p>
+          <AddToCartButton product={product} />
         </div>
       </div>
     </article>
