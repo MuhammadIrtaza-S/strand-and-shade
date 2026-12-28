@@ -1,7 +1,13 @@
-import Dashboard from "@/components/Dashboard";
+import ProductManager from "@/components/ProductManager";
 import { requireRole } from "@/lib/auth";
 
 export default async function Page() {
   const user = await requireRole("admin");
-  return <Dashboard title="Admin dashboard" user={user} tasks={["Add, edit and delete products", "Manage user roles", "See sales totals"]} />;
+  return (
+    <section>
+      <h1 className="font-display text-3xl font-bold text-plum">Admin dashboard</h1>
+      <p className="mt-2 text-muted">Signed in as {user.name} ({user.role})</p>
+      <ProductManager />
+    </section>
+  );
 }
