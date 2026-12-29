@@ -34,3 +34,40 @@ body {
   border-radius: 0.5rem 0.5rem 45% 45%;
   background-image: repeating-linear-gradient(92deg, transparent 0 3px, rgb(255 255 255 / 0.18) 3px 4px);
 }
+
+/* Dark mode: the same names with darker values */
+:root[data-theme="dark"] {
+  --page: #17101a;
+  --surface: #231927;
+  --ink: #f3eef5;
+  --muted: #b7a9bc;
+  --plum: #e6c6ee;
+  --copper: #ee9a76;
+  --line: #3d2d43;
+  color-scheme: dark;
+}
+
+/* Hero: a fan of hair colour swatches */
+.hero {
+  background: radial-gradient(circle at 85% 20%, #8e3b24 0, transparent 45%), linear-gradient(135deg, #2e1a33, #5a2763);
+}
+.fan span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3.5rem;
+  height: 15rem;
+  margin-left: -1.75rem;
+  border-radius: 0.5rem 0.5rem 50% 50%;
+  background-image: repeating-linear-gradient(92deg, transparent 0 3px, rgb(255 255 255 / 0.2) 3px 4px);
+  transform-origin: 50% 0;
+  transform: rotate(var(--angle));
+  animation: open 0.9s ease-out;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+}
+@keyframes open {
+  from { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fan span { animation: none; }
+}

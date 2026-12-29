@@ -56,7 +56,7 @@ export default function ShopBrowser({ initialCategory }) {
       {error && <p role="alert" className="text-copper">{error}</p>}
       {!loading && !error && products.length === 0 && <p>No products match. Try another search.</p>}
       {!loading && !error && (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {products.map((p) => (
             <ProductCard key={p.id} {...p} />
           ))}

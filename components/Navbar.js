@@ -1,6 +1,7 @@
 "use client"; // needed because this component uses state
 
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -55,6 +56,7 @@ export default function Navbar() {
             </li>
           ))}
           {user && <li><button onClick={logout} className="hover:text-copper">Log out</button></li>}
+          <li><ThemeToggle /></li>
         </ul>
       </nav>
     </header>
