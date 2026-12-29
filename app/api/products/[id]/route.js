@@ -1,3 +1,4 @@
+import { getUser } from "@/lib/auth";
 import { fail, isAdmin, readProduct, removeImage } from "@/lib/products";
 import { supabase } from "@/lib/supabase";
 
@@ -43,4 +44,16 @@ export async function DELETE(request, { params }) {
   }
   await removeImage(data.image_url);
   return Response.json({ ok: true });
+}
+
+// PATCH: update only the stock (staff and admin)
+export async function PATCH(request, { params }) {
+  const user = await getUser();
+  if (!["worker", "admin"].includes(user?.role)) return fail("Not allowed", 403);
+  const { id } = await params;
+  const { stock } = await request.json().catch(() => ({}));
+  if (!Number.isInteger(stock) || stock < 0) return fail("Stock must be 0 or more", 400);
+
+  const { error } = await supabase.from("products").update({ stock }).eq("id", id);
+  return error ? fail("Could not update the stock", 500) : Response.json({ ok: true });
 }
