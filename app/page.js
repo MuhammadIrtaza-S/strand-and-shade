@@ -14,7 +14,7 @@ export default function Home() {
             <Link href="/about" className="rounded-full border border-white/50 px-6 py-3 font-semibold hover:bg-white/10">About us</Link>
           </div>
         </div>
-        <div className="fan relative hidden h-72 md:block" aria-hidden="true">
+        <div className="fan relative h-64 scale-75 md:h-72 md:scale-100" aria-hidden="true">
           {categories.map((c, i) => (
             <span key={c.name} style={{ backgroundColor: c.color, "--angle": `${(i - 2.5) * 17}deg` }} />
           ))}
