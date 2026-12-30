@@ -14,7 +14,10 @@ export const metadata = {
 // This layout wraps every page, so the navbar and footer appear everywhere
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`} suppressHydrationWarning>
+      <head>
+         <script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light" } catch {}` }} />
+      </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <Navbar />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
