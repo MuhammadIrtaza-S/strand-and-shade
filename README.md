@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Strand & Shade
 
-## Getting Started
+An online store for hairdressing and salon products. Customers browse and order, staff handle orders and stock, and the admin manages products and users.
 
-First, run the development server:
+**Live site:** https://strand-and-shade.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Screenshots
+
+![Home page](screenshots/home.png)
+
+![Shop page](screenshots/shop.png)
+
+## Features
+
+- Sign up and log in, with three roles: admin, worker and user
+- Product search and category filter
+- Cart, cash-on-delivery checkout and order history
+- Staff dashboard for order status and stock
+- Admin dashboard: add, edit and delete products with image upload, manage roles, see sales totals
+- Responsive layout and dark mode
+
+## Tech stack
+
+- Next.js (App Router) with JavaScript
+- Tailwind CSS and custom CSS
+- Supabase (PostgreSQL database and image storage)
+- bcryptjs for password hashing, jose for signed login cookies
+- GitHub and Vercel
+
+## Run it on your computer
+
+1. Install Node.js 22 or newer.
+2. Clone the project and install the packages:
+
+   ```
+   git clone https://github.com/MuhammadIrtaza-S/strand-and-shade.git
+   cd strand-and-shade
+   npm install
+   ```
+
+3. Create a Supabase project and run `schema.sql` in its SQL Editor.
+4. Create a file named `.env.local` with the variables listed below.
+5. Start the site with `npm run dev` and open http://localhost:3000.
+
+To make the first admin, sign up on the site, then run this in the SQL Editor with your email:
+
+```sql
+update users set role = 'admin' where email = 'you@example.com';
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `SUPABASE_URL`
+- `SUPABASE_SECRET_KEY`
+- `AUTH_SECRET`
